@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turkish Sign Language Translation — Group 21</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0f1a;
+  --bg2: #0f1624;
+  --bg3: #141d2e;
+  --surface: #1a2540;
+  --surface2: #1f2d4a;
+  --border: rgba(99,179,237,0.12);
+  --accent: #63b3ed;
+  --accent2: #4fd1c5;
+  --accent3: #f6ad55;
+  --text: #e8f0fe;
+  --text2: #94a3b8;
+  --text3: #64748b;
+  --gold: #f6ad55;
+  --green: #4fd1c5;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Instrument Sans', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── NOISE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 3rem;
+  background: rgba(10,15,26,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text2);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--accent); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99,179,237,0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 80% 80%, rgba(79,209,197,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 30% at 20% 70%, rgba(246,173,85,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid rgba(99,179,237,0.3);
+  padding: 0.35rem 1rem;
+  border-radius: 2px;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.2s forwards;
+}
+
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.4s forwards;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-sub {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  color: var(--accent2);
+  font-style: italic;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.55s forwards;
+}
+
+.hero-desc {
+  max-width: 640px;
+  color: var(--text2);
+  font-size: 1rem;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.7s forwards;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.85s forwards;
+}
+
+.hero-meta-item {
+  text-align: center;
+}
+
+.hero-meta-item .label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text3);
+  margin-bottom: 0.3rem;
+}
+
+.hero-meta-item .value {
+  font-size: 0.9rem;
+  color: var(--text2);
+}
+
+.hero-stat-strip {
+  display: flex;
+  gap: 0;
+  margin-top: 4rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 1s forwards;
+}
+
+.stat-item {
+  flex: 1;
+  padding: 1.2rem 1.5rem;
+  text-align: center;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+}
+.stat-item:last-child { border-right: none; }
+
+.stat-number {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  color: var(--accent);
+  display: block;
+}
+.stat-number.gold { color: var(--gold); }
+.stat-number.green { color: var(--green); }
+
+.stat-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text3);
+  margin-top: 0.2rem;
+}
+
+/* ── SECTION BASE ── */
+section {
+  padding: 5rem 2rem;
+  position: relative;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.section-title em { font-style: italic; color: var(--accent2); }
+
+.section-body {
+  color: var(--text2);
+  max-width: 680px;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border) 20%, var(--border) 80%, transparent);
+  margin: 0;
+}
+
+/* ── PROBLEM SECTION ── */
+.problem-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 3rem;
+}
+
+.problem-card {
+  background: var(--bg2);
+  padding: 2rem;
+  transition: background 0.2s;
+}
+.problem-card:hover { background: var(--surface); }
+
+.problem-icon {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.problem-card h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.problem-card p {
+  font-size: 0.88rem;
+  color: var(--text2);
+  line-height: 1.6;
+}
+
+/* ── DATASET ── */
+.dataset-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.dataset-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.dataset-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+}
+
+.dataset-card.secondary::before {
+  background: linear-gradient(90deg, var(--accent2), var(--gold));
+}
+
+.dataset-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.dataset-card h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.dataset-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.ds-stat {
+  background: var(--bg2);
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+}
+
+.ds-stat .num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.3rem;
+  color: var(--accent);
+  display: block;
+}
+
+.ds-stat .lbl {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text3);
+}
+
+/* ── ARCHITECTURE ── */
+.arch-section {
+  background: var(--bg2);
+}
+
+.arch-img-wrap {
+  margin-top: 3rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  padding: 1.5rem;
+}
+
+.arch-img-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
+
+.arch-components {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 2rem;
+}
+
+.arch-comp {
+  background: var(--bg3);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  transition: background 0.2s;
+  position: relative;
+}
+.arch-comp:hover { background: var(--surface2); }
+
+.arch-comp-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+.arch-comp-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+  color: var(--text);
+}
+
+.arch-comp-detail {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--text3);
+  line-height: 1.5;
+}
+
+/* ── METHODOLOGY DETAILS ── */
+.method-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.method-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1.75rem;
+}
+
+.method-block h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.method-block h3 span {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  background: var(--accent);
+  color: var(--bg);
+  padding: 0.15rem 0.4rem;
+  border-radius: 2px;
+}
+
+.method-block p {
+  font-size: 0.88rem;
+  color: var(--text2);
+  line-height: 1.65;
+}
+
+.code-block {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  margin-top: 0.75rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--accent2);
+  line-height: 1.7;
+}
+
+/* ── RESULTS ── */
+.results-section {
+  background: var(--bg);
+}
+
+.results-headline {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 2rem 0 1rem;
+}
+
+.big-number {
+  font-family: 'DM Serif Display', serif;
+  font-size: 5rem;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.big-number-context {
+  font-size: 0.9rem;
+  color: var(--text2);
+  max-width: 280px;
+}
+
+.results-tables {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.table-wrap table {
+  font-size: 0.8rem;
+}
+
+thead th {
+  font-size: 0.6rem;
+  padding: 0.5rem 0.75rem;
+}
+
+tbody td {
+  padding: 0.55rem 0.75rem;
+}
+
+.col-group-dev th {
+  background: rgba(99,179,237,0.08);
+  color: var(--accent);
+}
+
+.col-group-test th {
+  background: rgba(79,209,197,0.08);
+  color: var(--accent2);
+}
+
+.col-group-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.3rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.col-group-label.dev { background: rgba(99,179,237,0.05); color: var(--accent); }
+.col-group-label.test { background: rgba(79,209,197,0.05); color: var(--accent2); }
+
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.table-header {
+  background: var(--bg2);
+  padding: 0.75rem 1.25rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+thead th {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text3);
+  padding: 0.6rem 1rem;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg3);
+}
+
+thead th:first-child { text-align: left; }
+
+tbody td {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid rgba(99,179,237,0.06);
+  color: var(--text2);
+  text-align: right;
+}
+
+tbody td:first-child {
+  text-align: left;
+  color: var(--text);
+  font-weight: 500;
+}
+
+tbody tr.our-row td {
+  background: rgba(99,179,237,0.07);
+  color: var(--text);
+}
+
+tbody tr.our-row td:first-child {
+  color: var(--accent);
+}
+
+tbody tr.our-row-gold td {
+  background: rgba(246,173,85,0.07);
+}
+
+tbody tr.our-row-gold td:first-child {
+  color: var(--gold);
+}
+
+.best-val {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* ── KEY FINDINGS ── */
+.findings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.finding-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1.75rem;
+  position: relative;
+}
+
+.finding-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 1.75rem; right: 1.75rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  border-radius: 1px;
+}
+
+.finding-card h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.05rem;
+  margin-bottom: 0.6rem;
+  color: var(--text);
+}
+
+.finding-card p {
+  font-size: 0.85rem;
+  color: var(--text2);
+  line-height: 1.6;
+}
+
+/* ── TEAM ── */
+.team-section {
+  background: var(--bg2);
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.team-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2rem;
+  text-align: center;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.team-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.team-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.2rem;
+  color: var(--bg);
+}
+
+.team-card h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.05rem;
+  margin-bottom: 0.3rem;
+}
+
+.team-card .role {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text3);
+  margin-bottom: 0.5rem;
+}
+
+.team-card .id {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+.supervisor-card {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  text-align: left;
+  padding: 1.5rem 2rem;
+}
+
+.supervisor-card .team-avatar {
+  background: linear-gradient(135deg, var(--gold), var(--accent3));
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.supervisor-card .info { flex: 1; }
+.supervisor-card .role { color: var(--gold); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 2.5rem;
+  text-align: center;
+}
+
+footer p {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text3);
+  letter-spacing: 0.05em;
+}
+
+footer p span { color: var(--accent); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── BADGE ── */
+.badge {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+  border: 1px solid;
+}
+.badge-blue { color: var(--accent); border-color: rgba(99,179,237,0.35); background: rgba(99,179,237,0.07); }
+.badge-green { color: var(--green); border-color: rgba(79,209,197,0.35); background: rgba(79,209,197,0.07); }
+.badge-gold { color: var(--gold); border-color: rgba(246,173,85,0.35); background: rgba(246,173,85,0.07); }
+
+/* ── HORIZONTAL RULE ── */
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.rule::before, .rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.rule span {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+/* ── IMPACT BAR ── */
+.impact-bar {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  padding: 1.5rem 2rem;
+  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.impact-bar .big { font-family: 'DM Serif Display', serif; font-size: 2.5rem; color: var(--gold); }
+.impact-bar .context { font-size: 0.9rem; color: var(--text2); line-height: 1.5; }
+
+/* ── ARCHITECTURE IMAGE + EXPLAIN GRID ── */
+.arch-img-wrap {
+  margin-top: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  padding: 1.5rem;
+}
+
+.arch-img-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
+
+.arch-img-caption {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--text3);
+  text-align: center;
+  margin-top: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.arch-explain-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 2rem;
+}
+
+.arch-exp-card {
+  background: var(--bg2);
+  padding: 1.5rem 1.5rem;
+  transition: background 0.2s;
+}
+.arch-exp-card:hover { background: var(--surface); }
+
+.arch-exp-card-gold { background: rgba(246,173,85,0.04); }
+.arch-exp-card-gold:hover { background: rgba(246,173,85,0.08); }
+.arch-exp-card-teal { background: rgba(79,209,197,0.04); }
+.arch-exp-card-teal:hover { background: rgba(79,209,197,0.08); }
+
+.aec-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+
+.aec-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1rem;
+  color: var(--text);
+  margin-bottom: 0.6rem;
+}
+
+.arch-exp-card p {
+  font-size: 0.85rem;
+  color: var(--text2);
+  line-height: 1.65;
+}
+
+.arch-exp-card p strong {
+  color: var(--text);
+}
+
+@media (max-width: 768px) {
+  .arch-explain-grid { grid-template-columns: 1fr; }
+}
+
+/* Input */
+.frame-stack {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+}
+.vid-frame {
+  width: 22px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(99,179,237,0.3), rgba(99,179,237,0.1));
+  border: 1px solid rgba(99,179,237,0.3);
+}
+.f1 { height: 32px; }
+.f2 { height: 38px; }
+.f3 { height: 28px; }
+.time-arrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--text3);
+}
+
+/* MediaPipe */
+.kp-groups { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.kp-group { display: flex; align-items: center; gap: 6px; }
+.kp-dots { display: flex; gap: 2px; }
+.kp-dots span { width: 5px; height: 5px; border-radius: 50%; }
+.kp-group.face .kp-dots span { background: var(--accent); }
+.kp-group.hands .kp-dots span { background: var(--gold); }
+.kp-group.body .kp-dots span { background: var(--green); }
+.kp-label { font-family: 'DM Mono', monospace; font-size: 0.58rem; color: var(--text2); }
+.kp-total {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--accent);
+  margin-top: 4px;
+  text-align: center;
+}
+
+/* CNN */
+.conv-layers { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.conv-block {
+  background: rgba(99,179,237,0.1);
+  border: 1px solid rgba(99,179,237,0.25);
+  border-radius: 3px;
+  padding: 3px 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--accent);
+  text-align: center;
+  line-height: 1.3;
+}
+.conv-block span { color: var(--text3); font-size: 0.55rem; }
+.conv-arrow { font-size: 0.6rem; color: var(--text3); }
+.conv-io {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+}
+.io-in { color: var(--text3); }
+.io-arrow { color: var(--accent); }
+.io-out { color: var(--accent); }
+
+/* Transformer */
+.enc-layer { display: flex; flex-direction: column; gap: 3px; width: 100%; }
+.enc-block {
+  border-radius: 3px;
+  padding: 3px 6px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  text-align: center;
+  line-height: 1.3;
+}
+.enc-block.attn { background: rgba(99,179,237,0.12); border: 1px solid rgba(99,179,237,0.25); color: var(--accent); }
+.enc-block.ff { background: rgba(79,209,197,0.08); border: 1px solid rgba(79,209,197,0.2); color: var(--accent2); }
+.enc-repeat { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--gold); margin-top: 4px; text-align: center; }
+.enc-meta { font-family: 'DM Mono', monospace; font-size: 0.55rem; color: var(--text3); text-align: center; }
+
+/* VQA */
+.query-tokens {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.query-tokens > span:not(.qt-label) {
+  display: inline-block;
+}
+.query-tokens { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 3px; }
+.qt {
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  background: var(--gold);
+  opacity: 0.7;
+}
+.qt-label { width: 100%; text-align: center; font-family: 'DM Mono', monospace; font-size: 0.58rem; color: var(--gold); margin-top: 2px; }
+.cross-attn-block { display: flex; flex-direction: column; gap: 2px; width: 100%; margin-top: 4px; }
+.ca-box {
+  background: rgba(246,173,85,0.1);
+  border: 1px solid rgba(246,173,85,0.25);
+  border-radius: 3px;
+  padding: 2px 6px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  color: var(--gold);
+  text-align: center;
+}
+.ca-box.inst { background: rgba(246,173,85,0.05); color: var(--text3); border-color: rgba(246,173,85,0.15); }
+.vqa-output { display: flex; flex-direction: column; align-items: center; margin-top: 4px; }
+.vo-label { font-family: 'DM Mono', monospace; font-size: 0.55rem; color: var(--text3); }
+.vo-shape { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--gold); font-weight: 600; }
+
+/* mBART */
+.dec-layer { display: flex; flex-direction: column; gap: 2px; width: 100%; }
+.dec-block {
+  border-radius: 3px;
+  padding: 3px 6px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  line-height: 1.3;
+}
+.dec-block.sa { background: rgba(79,209,197,0.1); border: 1px solid rgba(79,209,197,0.25); color: var(--accent2); }
+.dec-block.ca { background: rgba(79,209,197,0.07); border: 1px solid rgba(79,209,197,0.2); color: var(--accent2); }
+.dec-block.ff2 { background: rgba(79,209,197,0.04); border: 1px solid rgba(79,209,197,0.15); color: var(--accent2); }
+.lora-tag {
+  font-size: 0.5rem;
+  background: rgba(246,173,85,0.2);
+  color: var(--gold);
+  border: 1px solid rgba(246,173,85,0.4);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+.dec-repeat { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--gold); margin-top: 4px; text-align: center; }
+.dec-meta { font-family: 'DM Mono', monospace; font-size: 0.55rem; color: var(--text3); text-align: center; }
+
+/* Output */
+.output-quote {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 0.72rem;
+  color: var(--accent2);
+  text-align: center;
+  line-height: 1.5;
+  padding: 0.5rem;
+  border: 1px solid rgba(79,209,197,0.2);
+  border-radius: 4px;
+  background: rgba(79,209,197,0.04);
+}
+
+/* ── PIPE DETAIL (expanded) ── */
+.pipe-detail {
+  display: none;
+  padding: 0.75rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg2);
+}
+}
+
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .problem-grid, .findings-grid { grid-template-columns: 1fr; }
+  .dataset-split, .method-grid { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr 1fr; }
+  .hero-stat-strip { flex-direction: column; }
+  .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+  .stat-item:last-child { border-bottom: none; }
+  .pipeline-flow { flex-direction: column; min-width: unset; }
+  .pipe-arrow { transform: rotate(90deg); margin: 0 auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Group 21 · BBM479/480 · 2026</div>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#dataset">Dataset</a></li>
+    <li><a href="#architecture">Architecture</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#team">Team</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-tag">Hacettepe University · Computer Engineering · Graduation Project 2026</div>
+  <h1>Turkish Sign<br>Language<br><em>Translation</em></h1>
+  <div class="hero-sub">Gloss-Free · End-to-End · Deep Learning</div>
+  <p class="hero-desc">
+    A parameter-efficient pipeline that translates continuous Turkish Sign Language video directly into written Turkish text — without gloss annotations — using skeletal pose features, a Visual Query Adapter, and LoRA-adapted mBART-50.
+  </p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <div class="label">Supervisor</div>
+      <div class="value">Assoc. Prof. Dr. Hacer Yalım Keleş</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="label">Benchmark</div>
+      <div class="value">E-TSL + PHOENIX14T</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="label">Submitted to</div>
+      <div class="value">ICAISF 2025</div>
+    </div>
+  </div>
+  <div class="hero-stat-strip">
+    <div class="stat-item">
+      <span class="stat-number gold">+34%</span>
+      <div class="stat-label">Relative BLEU-4 gain over baseline</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">4.69</span>
+      <div class="stat-label">BLEU-4 on E-TSL test set</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number green">37.97</span>
+      <div class="stat-label">chrF on E-TSL test set</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">9.55</span>
+      <div class="stat-label">BLEU-4 on PHOENIX14T</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number gold">9.64%</span>
+      <div class="stat-label">Trainable parameters (LoRA)</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">01 — Problem Definition</div>
+      <h2 class="section-title">Why is this <em>hard</em>?</h2>
+      <p class="section-body">
+        Turkish Sign Language (TİD) is the primary language of approximately two million deaf individuals in Turkey. Yet computational tools for TİD remain essentially nonexistent. The task of translating continuous sign video directly into written Turkish — without gloss annotations — presents three compounding challenges.
+      </p>
+    </div>
+    <div class="problem-grid reveal" style="transition-delay: 0.1s">
+      <div class="problem-card">
+        <span class="problem-icon">⛓</span>
+        <h3>Low-Resource Language</h3>
+        <p>TİD lacks large annotated datasets and standardized benchmarks. The E-TSL dataset has 64% singleton word types and 85% rare words — making generalization from training data fundamentally difficult.</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-icon">🧩</span>
+        <h3>Morphological Complexity</h3>
+        <p>Turkish is highly agglutinative — a single word encodes the meaning of an entire phrase through cascading suffixes. This creates an enormous sparse output vocabulary that standard n-gram metrics struggle to evaluate fairly.</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-icon">🎞</span>
+        <h3>Gloss-Free Translation</h3>
+        <p>Unlike prior work that uses expensive gloss annotations as intermediate supervision, our system must learn the direct mapping from visual sign features to text — with no intermediate token alignment whatsoever.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DATASET -->
+<section id="dataset">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">02 — Datasets</div>
+      <h2 class="section-title">Two benchmarks, <em>one architecture</em></h2>
+      <p class="section-body">
+        We train and evaluate on E-TSL (Turkish, low-resource primary benchmark) and validate cross-lingual generalization on PHOENIX14T (German weather-forecast corpus). Both use pose-only features — no RGB frames.
+      </p>
+    </div>
+    <div class="dataset-split reveal" style="transition-delay: 0.15s">
+      <div class="dataset-card">
+        <div class="dataset-name">Primary · Turkish</div>
+        <h3>E-TSL</h3>
+        <p style="font-size: 0.88rem; color: var(--text2); line-height: 1.6;">
+          Collected from EBA TV online lessons covering school grades 5–8, featuring 11 signers. Each example is a ~1-minute video clip paired with a natural Turkish transcription. No gloss annotations available.
+        </p>
+        <div class="dataset-stats">
+          <div class="ds-stat"><span class="num">1,410</span><span class="lbl">Total videos</span></div>
+          <div class="ds-stat"><span class="num">≈24h</span><span class="lbl">Total footage</span></div>
+          <div class="ds-stat"><span class="num">64%</span><span class="lbl">Singleton word types</span></div>
+          <div class="ds-stat"><span class="num">85%</span><span class="lbl">Rare words (&lt;5 occur.)</span></div>
+          <div class="ds-stat"><span class="num">1,058</span><span class="lbl">Train samples</span></div>
+          <div class="ds-stat"><span class="num">211</span><span class="lbl">Test samples</span></div>
+        </div>
+      </div>
+      <div class="dataset-card secondary">
+        <div class="dataset-name" style="color: var(--accent2)">Secondary · German</div>
+        <h3>PHOENIX14T</h3>
+        <p style="font-size: 0.88rem; color: var(--text2); line-height: 1.6;">
+          German weather-forecast sign language benchmark. Significantly less sparse than E-TSL, single narrow domain. Used to confirm that our architecture generalizes beyond Turkish.
+        </p>
+        <div class="dataset-stats">
+          <div class="ds-stat"><span class="num" style="color:var(--accent2)">8,257</span><span class="lbl">Total videos</span></div>
+          <div class="ds-stat"><span class="num" style="color:var(--accent2)">≈11h</span><span class="lbl">Total footage</span></div>
+          <div class="ds-stat"><span class="num" style="color:var(--accent2)">47%</span><span class="lbl">Singleton word types</span></div>
+          <div class="ds-stat"><span class="num" style="color:var(--accent2)">2,887</span><span class="lbl">Unique word types</span></div>
+          <div class="ds-stat"><span class="num" style="color:var(--accent2)">7,096</span><span class="lbl">Train samples</span></div>
+          <div class="ds-stat"><span class="num" style="color:var(--accent2)">642</span><span class="lbl">Test samples</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ARCHITECTURE -->
+<section id="architecture" class="arch-section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">03 — System Architecture</div>
+      <h2 class="section-title">From pixels<br><em>to text</em></h2>
+      <p class="section-body">
+        The pipeline translates raw EBA TV sign video into Turkish text through six learned stages — MediaPipe feature extraction, temporal downsampling, Transformer encoding, a fixed-size Visual Query Adapter, LoRA-adapted mBART-50 decoding, and MBR inference.
+      </p>
+    </div>
+
+    <!-- ARCHITECTURE IMAGE -->
+    <div class="arch-img-wrap reveal" style="transition-delay:0.1s">
+      <img src="images/system-architecture.png" alt="Fig. 1 — System Architecture: E-TSL video frames through MediaPipe, Temporal CNN, Transformer Encoder, Visual Query Adapter, and mBART-50 + LoRA to Turkish text" loading="lazy">
+      <div class="arch-img-caption">Fig. 1 — System Architecture (from paper)</div>
+    </div>
+
+    <!-- EXPLANATION CARDS -->
+    <div class="arch-explain-grid reveal" style="transition-delay:0.2s">
+
+      <div class="arch-exp-card">
+        <div class="aec-num">01 – 02</div>
+        <div class="aec-title">Input & Feature Extraction</div>
+        <p>MediaPipe extracts 73 skeletal landmarks per frame (18 face, 42 hands, 13 body). Static positions are augmented with velocity and acceleration, giving <strong>657 dims/frame</strong>. Videos are subsampled to 12.5 fps.</p>
+      </div>
+
+      <div class="arch-exp-card">
+        <div class="aec-num">03</div>
+        <div class="aec-title">Temporal CNN</div>
+        <p>Three Conv1D layers (kernel 5, stride 2) perform <strong>8× temporal downsampling</strong>, compressing [T×657] to [T/8×768]. BatchNorm + GELU after each layer. Sinusoidal positional encoding appended.</p>
+      </div>
+
+      <div class="arch-exp-card">
+        <div class="aec-num">04</div>
+        <div class="aec-title">Transformer Encoder</div>
+        <p>Four encoder layers with 8 attention heads and d_ff = 3,072 contextualise the compressed sequence. Pre-layer normalisation and dropout 0.30. Output: <strong>[T/8 × 768]</strong>.</p>
+      </div>
+
+      <div class="arch-exp-card arch-exp-card-gold">
+        <div class="aec-num" style="color:var(--gold)">05 ★</div>
+        <div class="aec-title" style="color:var(--gold)">Visual Query Adapter</div>
+        <p>32 learnable query vectors attend over the encoder output via two cross-attention layers, compressing any-length input to a <strong>fixed [33×1024]</strong> representation. Solves E-TSL's wide video length variation without gradient instability.</p>
+      </div>
+
+      <div class="arch-exp-card arch-exp-card-teal">
+        <div class="aec-num" style="color:var(--accent2)">06 ★</div>
+        <div class="aec-title" style="color:var(--accent2)">mBART-50 + LoRA</div>
+        <p>24-layer pretrained multilingual decoder adapted with LoRA (r=16, α=32) on all projection and FFN layers. Only <strong>9.64% of parameters</strong> are trainable. Without LoRA, the decoder ignores visual input entirely.</p>
+      </div>
+
+      <div class="arch-exp-card">
+        <div class="aec-num">Inference</div>
+        <div class="aec-title">MBR Decoding</div>
+        <p>Instead of MAP beam search, Minimum Bayes Risk decoding selects the most consensus hypothesis from 20 beam candidates under sentence-level chrF. Gains <strong>~+0.3–0.4 BLEU-4</strong>, especially on longer outputs.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RESULTS -->
+<section id="results" class="results-section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">04 — Results</div>
+      <h2 class="section-title">New state of the art<br><em>on E-TSL</em></h2>
+    </div>
+
+    <div class="impact-bar reveal" style="transition-delay: 0.1s">
+      <div class="big">34%</div>
+      <div class="context">Relative improvement in BLEU-4 over the best published baseline (GNN-T, 3.49 → 4.69) on the E-TSL test set. Achieved using pose-only features — no RGB visual input whatsoever.</div>
+    </div>
+
+    <div class="results-tables reveal" style="transition-delay: 0.15s">
+
+      <!-- E-TSL FULL TABLE -->
+      <div class="table-wrap">
+        <div class="table-header">Table 1 — E-TSL Results (Dev &amp; Test)</div>
+        <table>
+          <thead>
+            <tr>
+              <th rowspan="2" style="vertical-align:bottom; text-align:left; border-right: 1px solid var(--border)">Model</th>
+              <th colspan="6" class="col-group-dev" style="text-align:center; border-bottom: 1px solid rgba(99,179,237,0.2)">Dev Set</th>
+              <th colspan="6" class="col-group-test" style="text-align:center; border-bottom: 1px solid rgba(79,209,197,0.2)">Test Set</th>
+            </tr>
+            <tr>
+              <th class="col-group-dev">B-1</th>
+              <th class="col-group-dev">B-2</th>
+              <th class="col-group-dev">B-3</th>
+              <th class="col-group-dev">B-4</th>
+              <th class="col-group-dev">chrF</th>
+              <th class="col-group-dev" style="border-right: 1px solid var(--border)">PPL</th>
+              <th class="col-group-test">B-1</th>
+              <th class="col-group-test">B-2</th>
+              <th class="col-group-test">B-3</th>
+              <th class="col-group-test">B-4</th>
+              <th class="col-group-test">chrF</th>
+              <th class="col-group-test">PPL</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="border-right: 1px solid var(--border)">P2T-T</td>
+              <td>18.26</td><td>8.27</td><td>4.82</td><td>3.28</td><td>–</td><td style="border-right: 1px solid var(--border)">–</td>
+              <td>18.09</td><td>8.20</td><td>4.78</td><td>3.23</td><td>–</td><td>–</td>
+            </tr>
+            <tr>
+              <td style="border-right: 1px solid var(--border)">GNN-T</td>
+              <td>21.26</td><td>9.51</td><td>5.48</td><td>3.65</td><td>–</td><td style="border-right: 1px solid var(--border)">–</td>
+              <td>21.01</td><td>9.13</td><td>5.20</td><td>3.49</td><td>–</td><td>–</td>
+            </tr>
+            <tr class="our-row">
+              <td style="border-right: 1px solid var(--border)">Ours (chrF-best)</td>
+              <td>25.91</td><td>13.17</td><td>7.08</td><td>3.99</td><td>37.69</td><td style="border-right: 1px solid var(--border)">40.01</td>
+              <td>26.21</td><td>13.55</td><td>7.61</td><td class="best-val">4.69</td><td class="best-val">37.97</td><td>38.11</td>
+            </tr>
+            <tr class="our-row-gold">
+              <td style="border-right: 1px solid var(--border)">Ours (BLEU-4-best)</td>
+              <td>26.52</td><td>13.97</td><td>7.84</td><td class="best-val">4.78</td><td>37.57</td><td style="border-right: 1px solid var(--border)" class="best-val">28.75</td>
+              <td>26.08</td><td>13.54</td><td>7.38</td><td>4.31</td><td>37.19</td><td class="best-val">27.60</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PHOENIX14T FULL TABLE -->
+      <div class="table-wrap">
+        <div class="table-header">Table 2 — PHOENIX14T Results (Dev &amp; Test) · Cross-lingual generalization</div>
+        <table>
+          <thead>
+            <tr>
+              <th rowspan="2" style="vertical-align:bottom; text-align:left; border-right: 1px solid var(--border)">Model</th>
+              <th colspan="6" class="col-group-dev" style="text-align:center; border-bottom: 1px solid rgba(99,179,237,0.2)">Dev Set</th>
+              <th colspan="6" class="col-group-test" style="text-align:center; border-bottom: 1px solid rgba(79,209,197,0.2)">Test Set</th>
+            </tr>
+            <tr>
+              <th class="col-group-dev">B-1</th>
+              <th class="col-group-dev">B-2</th>
+              <th class="col-group-dev">B-3</th>
+              <th class="col-group-dev">B-4</th>
+              <th class="col-group-dev">chrF</th>
+              <th class="col-group-dev" style="border-right: 1px solid var(--border)">PPL</th>
+              <th class="col-group-test">B-1</th>
+              <th class="col-group-test">B-2</th>
+              <th class="col-group-test">B-3</th>
+              <th class="col-group-test">B-4</th>
+              <th class="col-group-test">chrF</th>
+              <th class="col-group-test">PPL</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="border-right: 1px solid var(--border)">P2T-T</td>
+              <td>30.72</td><td>17.65</td><td>11.22</td><td>7.85</td><td>–</td><td style="border-right: 1px solid var(--border)">–</td>
+              <td>33.79</td><td>27.97</td><td>16.47</td><td>7.31</td><td>–</td><td>–</td>
+            </tr>
+            <tr>
+              <td style="border-right: 1px solid var(--border)">GNN-T</td>
+              <td>31.76</td><td>18.62</td><td>12.38</td><td>9.02</td><td>–</td><td style="border-right: 1px solid var(--border)">–</td>
+              <td>32.34</td><td>19.28</td><td>12.81</td><td>8.93</td><td>–</td><td>–</td>
+            </tr>
+            <tr>
+              <td style="border-right: 1px solid var(--border)">MDN</td>
+              <td>30.94</td><td>19.63</td><td>14.48</td><td>11.54</td><td>–</td><td style="border-right: 1px solid var(--border)">–</td>
+              <td>31.56</td><td>19.70</td><td>14.55</td><td>11.68</td><td>–</td><td>–</td>
+            </tr>
+            <tr>
+              <td style="border-right: 1px solid var(--border)">UniGloR</td>
+              <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td style="border-right: 1px solid var(--border)">–</td>
+              <td>30.24</td><td>20.96</td><td>15.99</td><td class="best-val" style="color:var(--gold)">12.86</td><td>–</td><td>–</td>
+            </tr>
+            <tr class="our-row">
+              <td style="border-right: 1px solid var(--border)">Ours</td>
+              <td>28.49</td><td>18.30</td><td>13.15</td><td>10.09</td><td class="best-val" style="color:var(--green)">34.68</td><td style="border-right: 1px solid var(--border)" class="best-val" style="color:var(--green)">29.05</td>
+              <td>27.04</td><td>17.39</td><td>12.36</td><td>9.55</td><td class="best-val" style="color:var(--green)">34.29</td><td style="color:var(--green)">27.67</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <p style="font-size:0.75rem; color: var(--text3); font-family: 'DM Mono', monospace; margin-top: 0.75rem; letter-spacing: 0.04em;">
+      B-1/2/3/4 = BLEU-1/2/3/4. Our model uses pose-only features — no RGB input. MDN and UniGloR use RGB-based features or complex pretraining.
+    </p>
+
+    <div class="rule reveal" style="transition-delay: 0.2s; margin-top: 2.5rem"><span>Key Design Insights</span></div>
+
+    <div class="findings-grid reveal" style="transition-delay: 0.25s">
+      <div class="finding-card">
+        <h3>chrF beats BLEU for Turkish</h3>
+        <p>The chrF-best checkpoint outperforms the BLEU-4-best checkpoint on test (4.69 vs 4.31), despite lower dev-set BLEU. For agglutinative languages, character-level evaluation is a fundamentally better training signal than strict n-gram matching.</p>
+      </div>
+      <div class="finding-card">
+        <h3>Hand + face landmarks are essential</h3>
+        <p>Using only body pose landmarks caused mode collapse — the model generated the same 2–3 sentences for all inputs. Including bilateral hand (42 keypoints) and facial (18 keypoints) landmarks was necessary to provide discriminative sign-level signal.</p>
+      </div>
+      <div class="finding-card">
+        <h3>Cross-lingual generalization confirmed</h3>
+        <p>The same architecture trained on PHOENIX14T beats the pose-based GNN-T baseline (8.93 → 9.55 BLEU-4), showing the design generalizes across typologically different sign languages without modification.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- IMPACT -->
+<section>
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">05 — Impact</div>
+      <h2 class="section-title">Who does this <em>help</em>?</h2>
+      <p class="section-body">
+        Turkey has approximately two million deaf and hard-of-hearing individuals whose primary language is TİD. Digital accessibility tools — automatic captioning, real-time sign language translation, sign-language-aware educational platforms — remain essentially nonexistent for TİD. This project establishes a reproducible, open-source baseline that future research and applied development can build upon directly.
+      </p>
+    </div>
+    <div class="problem-grid reveal" style="transition-delay: 0.1s; margin-top: 2.5rem">
+      <div class="problem-card">
+        <span class="problem-icon">📡</span>
+        <h3>Broadcast Captioning</h3>
+        <p>The pipeline is designed for continuous, long-form sign video — exactly the format of EBA TV educational content. Real-time captioning for TİD educational and public service content is a direct application pathway.</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-icon">🌍</span>
+        <h3>Transferable to Other SLs</h3>
+        <p>The architecture makes no TİD-specific assumptions. Adapting it to another low-resource sign language requires only replacing the mBART-50 target language and retraining — the VQA and encoder components transfer directly.</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-icon">📄</span>
+        <h3>Open-Source Release</h3>
+        <p>All code, model checkpoints, and evaluation scripts are planned for open-source release upon publication, enabling reproducibility and providing a foundation for future work in Turkish NLP and accessibility research.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TEAM -->
+<section id="team" class="team-section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">06 — Team</div>
+      <h2 class="section-title">Group <em>21</em></h2>
+    </div>
+    <div class="team-grid reveal" style="transition-delay: 0.1s">
+      <div class="team-card supervisor-card">
+        <div class="team-avatar">HK</div>
+        <div class="info">
+          <h3>Assoc. Prof. Dr. Hacer Yalım Keleş</h3>
+          <div class="role">Project Supervisor</div>
+          <p style="font-size:0.85rem; color: var(--text2); margin-top: 0.4rem;">Computer Engineering Department, Hacettepe University</p>
+        </div>
+        <span class="badge badge-gold">Supervisor</span>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">MA</div>
+        <h3>Mustafa Anakök</h3>
+        <div class="role">Group Member</div>
+        <div class="id">2210356046</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">SY</div>
+        <h3>Salih Eren Yüzbaşıoğlu</h3>
+        <div class="role">Group Member</div>
+        <div class="id">2220356040</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">AÇ</div>
+        <h3>Ahmet Arda Çelik</h3>
+        <div class="role">Group Member</div>
+        <div class="id">2220356065</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    <span>Hacettepe University</span> · Computer Engineering Department · BBM479/480 Graduation Project · 2026<br>
+    <span style="color: var(--text3); margin-top: 0.4rem; display: block;">
+      "Gloss-Free Turkish Sign Language Translation via Visual Query Adaptation and LoRA" · Submitted to ICAISF 2025
+    </span>
+  </p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+// Intersection Observer for reveal animations
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// Stagger children of grids
+document.querySelectorAll('.problem-grid, .findings-grid, .team-grid').forEach(grid => {
+  Array.from(grid.children).forEach((child, i) => {
+    child.style.opacity = '0';
+    child.style.transform = 'translateY(16px)';
+    child.style.transition = `opacity 0.5s ease ${i * 0.08}s, transform 0.5s ease ${i * 0.08}s`;
+  });
+});
+
+const gridObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      Array.from(entry.target.children).forEach(child => {
+        child.style.opacity = '1';
+        child.style.transform = 'none';
+      });
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.problem-grid, .findings-grid, .team-grid').forEach(g => gridObserver.observe(g));
+
+}); // end DOMContentLoaded
+</script>
+
+</body>
+</html>
